@@ -1,0 +1,37 @@
+services:
+
+  mongodb:
+    image: mongo:8
+    container_name: benchmark-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - benchmark
+
+  couchdb:
+    image: couchdb:3
+    container_name: benchmark-couchdb
+    restart: unless-stopped
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: admin
+    ports:
+      - "5984:5984"
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+    networks:
+      - benchmark
+
+volumes:
+  mongodb_data:
+  couchdb_data:
+
+networks:
+  benchmark:
+    driver: bridge
