@@ -1,4 +1,4 @@
-[19:23:09] DBLP run (custom): /home/bpedrazaa/masters/studies/2026-2027/q1/h415/project/advanced-databases/results/2026-12-18_18-48-18_dblp
+[19:23:09] DBLP run (custom): results/2026-12-18_18-48-18_dblp
 [19:23:09] Step 23/37: DBLP · data in all databases (loaded if missing)
 {"count": 1000}
 [19:23:17] Loading 10,000 documents into MongoDB dblp_sample.publications (batches of 1000, 1 worker(s), write concern {w: 1, j: true})
@@ -127,4 +127,4 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 [19:24:20] index: coauthors/index: 1 x 20 executions in 0.0 s
 [19:24:20] index: writes: 1 x (insert, update, delete) of 1000 documents
 [19:24:20] Step 37/37: DBLP · report
-[19:24:22] Report: /home/bpedrazaa/masters/studies/2026-2027/q1/h415/project/advanced-databases/results/2026-12-18_18-48-18_report/report.html
+[19:24:22] Report: results/2026-12-18_18-48-18_report/report.html

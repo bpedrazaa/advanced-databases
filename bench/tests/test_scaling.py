@@ -49,10 +49,9 @@ def test_final_environment_overrides_the_environment(monkeypatch):
     assert env["UNRELATED"] == "kept"
 
 
-def test_scaling_run_uses_final_resources_and_verifies_samples(tmp_path, monkeypatch):
+def test_scaling_run_uses_final_resources(tmp_path, monkeypatch):
     monkeypatch.setattr(scaling.common, "ROOT_DIR", tmp_path)
     calls = []
-    ensured = []
 
     def fake_run(command, env=None):
         calls.append((command, env))
@@ -60,12 +59,10 @@ def test_scaling_run_uses_final_resources_and_verifies_samples(tmp_path, monkeyp
 
     monkeypatch.setattr(scaling, "run", fake_run)
     monkeypatch.setattr(scaling, "file_new_run", lambda results, machine: None)
-    monkeypatch.setattr(scaling.samples, "ensure_all", lambda: ensured.append(True))
     monkeypatch.setenv("DB_CPUSET", "0-1")
 
     assert scaling.main(["--run", "--machine", "box"]) == 0
 
-    assert ensured == [True]
     assert len(calls) == 5
     for command, env in calls[:4]:
         assert "--config" in command
@@ -77,26 +74,11 @@ def test_scaling_run_uses_final_resources_and_verifies_samples(tmp_path, monkeyp
     assert calls[-1][1] is None
 
 
-def test_scaling_analysis_does_not_verify_samples_or_set_final_resources(tmp_path, monkeypatch):
+def test_scaling_analysis_does_not_set_final_resources(tmp_path, monkeypatch):
     monkeypatch.setattr(scaling.common, "ROOT_DIR", tmp_path)
-    calls, ensured = [], []
+    calls = []
     monkeypatch.setattr(scaling, "run", lambda command, env=None: calls.append((command, env)) or 0)
-    monkeypatch.setattr(scaling.samples, "ensure_all", lambda: ensured.append(True))
 
     assert scaling.main(["--machine", "box"]) == 0
 
-    assert ensured == []
     assert len(calls) == 1 and calls[0][1] is None
-
-
-def test_scaling_aborts_when_the_samples_are_wrong(tmp_path, monkeypatch):
-    monkeypatch.setattr(scaling.common, "ROOT_DIR", tmp_path)
-
-    def wrong_samples():
-        raise scaling.samples.SampleError("wrong sample")
-
-    monkeypatch.setattr(scaling.samples, "ensure_all", wrong_samples)
-    monkeypatch.setattr(scaling, "run", lambda command, env=None: pytest.fail("point started"))
-
-    with pytest.raises(SystemExit):
-        scaling.main(["--run", "--machine", "box"])

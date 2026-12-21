@@ -1,4 +1,4 @@
-[18:15:46] YCSB run (custom): /home/bpedrazaa/masters/studies/2026-2027/q1/h415/project/advanced-databases/results/2026-12-18_18-15-46_ycsb
+[18:15:46] YCSB run (custom): results/2026-12-18_18-15-46_ycsb
 openjdk version "21.0.12.1" 2026-08-18 LTS
 OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
 OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)
@@ -78,4 +78,4 @@ OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode,
 [18:46:46] [1] workloadf on postgres (warm): load (1,000 records)
 [18:46:47] [1] workloadf on postgres (warm): run (100,000 operations)
 [18:47:13] Step 22/37: YCSB · report
-[18:47:14] Report: /home/bpedrazaa/masters/studies/2026-2027/q1/h415/project/advanced-databases/results/2026-12-18_18-15-46_report/report.html
+[18:47:14] Report: results/2026-12-18_18-15-46_report/report.html
