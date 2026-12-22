@@ -194,6 +194,7 @@ dblp*.jsonl
 dblp*.jsonl.part
 dblp*.manifest.json
 dblp*.params.json
+!results/boris_mongo_couch_postgres/dblp.manifest.json
 
 ### Local settings of docker compose (credentials) ###
 docker/.env

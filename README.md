@@ -119,6 +119,9 @@ and its manifest next to the downloaded files. A file of a few kB instead of
 download it again with a browser. The manifest records the counts and the
 SHA-256 of the XML and the JSON Lines.
 
+The manifest of the full dump used for the final series is kept at
+`results/boris_mongo_couch_postgres/dblp.manifest.json`.
+
 `uv run bench load` loads MongoDB `dblp.publications`, CouchDB `dblp` and
 PostgreSQL `dblp.publications`, only where the target is missing or incomplete.
 It verifies total and per-type counts, the year type, and a sample of 1,000

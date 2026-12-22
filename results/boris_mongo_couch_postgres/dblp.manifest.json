@@ -1,0 +1,76 @@
+{
+  "script": "dblp/dblp_to_jsonl.py",
+  "script_version": "1.0",
+  "created": "2026-10-19T13:11:24+02:00",
+  "git_commit": "d1a8741",
+  "git_dirty": "yes",
+  "source": {
+    "file": "dblp.xml",
+    "size_bytes": 5350352686,
+    "sha256": "171d9860181feb84bec5170b403ea9d536a8738170fead3a8313e71058995d54"
+  },
+  "output": {
+    "file": "dblp.jsonl",
+    "size_bytes": 3875969736,
+    "sha256": "49d3f028523c241f816827a34874562a2aaae7a07c325f3a9b142b45137cbc05"
+  },
+  "limit": null,
+  "count_check": "another dump than the reference of 2026-09-26: article: 4,461,976 in the reference, 4,465,337 here; data: 27,382 in the reference, 27,910 here; inproceedings: 3,972,553 in the reference, 3,980,838 here; phdthesis: 157,236 in the reference, 157,869 here; proceedings: 65,566 in the reference, 65,657 here",
+  "counts": {
+    "article": 4465337,
+    "inproceedings": 3980838,
+    "proceedings": 65657,
+    "book": 21645,
+    "incollection": 71215,
+    "phdthesis": 157869,
+    "mastersthesis": 27,
+    "data": 27910
+  },
+  "total": 8790498,
+  "skipped": {
+    "www": 4209204
+  },
+  "documents_without_year": 2676,
+  "elapsed_s": 969.2,
+  "peak_rss_mb": 51.1,
+  "python": "3.12.3",
+  "lxml": "6.1.3",
+  "schema": {
+    "list_fields": [
+      "author",
+      "cdrom",
+      "cite",
+      "crossref",
+      "editor",
+      "ee",
+      "isbn",
+      "note",
+      "pages",
+      "publisher",
+      "school",
+      "url"
+    ],
+    "string_fields": [
+      "address",
+      "booktitle",
+      "chapter",
+      "journal",
+      "month",
+      "number",
+      "publnr",
+      "rel",
+      "series",
+      "stream",
+      "title",
+      "volume"
+    ],
+    "integer_fields": [
+      "year"
+    ],
+    "record_attributes": [
+      "mdate",
+      "cdate",
+      "publtype (list of tokens)"
+    ]
+  }
+}
